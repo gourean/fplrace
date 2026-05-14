@@ -2,7 +2,7 @@
 
 A premium, interactive visualization tool for Fantasy Premier League (FPL). Watch your league's progress unfold in a dynamic, animated bar chart race.
 
-![FPL Race Icon](icon.svg)
+![FPL Race Icon](icon.svg){: width="100px" }
 
 ## ✨ Features
 
