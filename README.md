@@ -1,8 +1,9 @@
-# 🏁 FPL Race Chart
+<div align="center">
+  <img src="icon.svg" alt="FPL Race Icon" width="200">
+  <h1>🏁 FPL Race </h1>
+  <p>A simple interactive visualization tool for Fantasy Premier League (FPL). Watch your league's progress unfold in a dynamic, animated bar chart race.</p>
+</div>
 
-A premium, interactive visualization tool for Fantasy Premier League (FPL). Watch your league's progress unfold in a dynamic, animated bar chart race.
-
-![FPL Race Icon](icon.svg){: width="100px" }
 
 ## ✨ Features
 
@@ -10,7 +11,7 @@ A premium, interactive visualization tool for Fantasy Premier League (FPL). Watc
 - **Deep League Analysis**: Process up to the top 300 teams in any classic FPL league.
 - **Full Playback Control**: Play, pause, reset, and adjust animation speeds to your preference.
 - **Manual Scrubbing**: Use the game week slider to jump to any point in the season.
-- **Premium UI/UX**: Clean, modern interface with dark mode aesthetics and responsive design for all devices.
+- **Minimalistic UI/UX**: Clean, modern interface with dark mode aesthetics and responsive design for all devices.
 - **Smart Data Fetching**: Optimized local proxy server to handle FPL API requests efficiently.
 
 ## 🛠️ Technology Stack
