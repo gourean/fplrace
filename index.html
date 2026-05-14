@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FPL Race Chart | Premium Stats</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle Settings">
+            <svg viewBox="0 0 24 24">
+                <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"></path>
+            </svg>
+        </button>
+        <aside class="sidebar active" id="sidebar">
+            <div class="logo">
+                <img src="icon.svg" class="logo-icon" alt="FPL Race Icon">
+                <h1>FPL Race</h1>
+            </div>
+
+            <div class="control-group">
+                <label for="league-id">League ID</label>
+                <div class="input-wrapper">
+                    <input type="text" id="league-id" placeholder="e.g. 12345">
+                </div>
+                <div id="status-hint" class="input-hint">Enter League ID to begin</div>
+            </div>
+
+            <div class="control-group">
+                <label for="page-standing">No. of Teams to Process</label>
+                <select id="page-standing">
+                    <option value="1">Top 50</option>
+                    <option value="2">Top 100</option>
+                    <option value="3">Top 150</option>
+                    <option value="4">Top 200</option>
+                    <option value="5">Top 250</option>
+                    <option value="6">Top 300</option>
+                </select>
+            </div>
+
+            <button id="btn-fetch" class="btn-primary">
+                Retrieve Data
+            </button>
+
+            <div class="status-panel" id="status-panel" style="display: none;">
+                <div class="progress-container" id="progress-container" style="display: none;">
+                    <div class="progress-label">Fetching... <span id="progress-text">0%</span></div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="progress-bar-fill"></div>
+                    </div>
+                </div>
+                <div id="status-message" class="status-message"></div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="main-controls" id="main-controls">
+                <div class="control-group view-limit-group">
+                    <label for="view-limit">Teams to Display</label>
+                    <select id="view-limit">
+                        <option value="10">Show Top 10</option>
+                        <option value="20" selected>Show Top 20</option>
+                        <option value="30">Show Top 30</option>
+                        <option value="50">Show Top 50</option>
+                        <option value="100">Show Top 100</option>
+                    </select>
+                </div>
+
+                <div class="race-controls">
+                    <div class="playback-buttons">
+                        <button id="btn-play" class="btn-circle" disabled title="Play">
+                            <svg class="icon-play" viewBox="0 0 24 24">
+                                <path d="M8 5.14v14l11-7-11-7z"></path>
+                            </svg>
+                            <svg class="icon-pause" viewBox="0 0 24 24" style="display: none;">
+                                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path>
+                            </svg>
+                        </button>
+                        <button id="btn-reset" class="btn-circle" disabled title="Reset">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z">
+                                </path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="speed-range">Animation Speed</label>
+                        <input type="range" id="speed-range" min="100" max="1000" step="100" value="500">
+                    </div>
+                </div>
+            </div>
+
+            <div class="donation-box">
+                <p>Like this tool? Support it with a cup of coffee ☕</p>
+                <a href="https://paypal.me/gourean" target="_blank" rel="noopener noreferrer">
+                    <img src="https://raw.githubusercontent.com/stefan-niedermann/paypal-donate-button/master/paypal-donate-button.png"
+                        alt="Donate with PayPal">
+                </a>
+            </div>
+        </aside>
+        <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+        <main class="chart-area">
+            <header class="chart-header">
+                <div class="league-info">
+                    <h2 id="league-name">Select a League</h2>
+                    <p id="gw-counter">Game Week: -</p>
+                </div>
+            </header>
+
+            <div id="chart-container" class="chart-container">
+                <!-- D3 Chart will be injected here -->
+                <div class="empty-state" id="empty-state">
+                    <div class="empty-icon">📊</div>
+                    <h3>Ready to Race?</h3>
+                    <p>Enter a League ID in the sidebar to start the visualization.</p>
+                </div>
+            </div>
+
+            <div class="gw-slider-container" id="gw-slider-container" style="display: none;">
+                <span>GW 0</span>
+                <input type="range" id="gw-range" min="0" max="38" value="0">
+                <span id="max-gw-label">GW 38</span>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
